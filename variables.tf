@@ -5,12 +5,22 @@ Required:
     - kusto_database_id
     - name
     - share_id
+Optional:
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
     kusto_database_id = string
     name              = string
     share_id          = string
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
